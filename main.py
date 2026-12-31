@@ -1,8 +1,8 @@
 import tkinter as tk
 from tkinter import ttk, filedialog, messagebox
-from random import randint, choice, sample, shuffle
+from random import randint
 import os, string, subprocess
-from cyaron import *
+from cyaron import String, Vector
 
 gen_types = ["请选择", "数字（高精度）", "数列", "字符（串）"]
 string_types = ["仅小写字母", "仅大写字母", "字母", "字母和数字", "可见字符"]
@@ -11,9 +11,10 @@ num_types = ["正", "负", "正负"]
 class DataGenerator:
     def __init__(self, root):
         self.root = root
-        self.root.title("OI 数据生成器（OI Data Generator）")
+        self.root.title("YaDG 数据生成器")
         self.root.geometry("1200x800")
         self.root.config(bg="#f0f0f0")
+        self.root.iconbitmap("YaDG.ico")
         
         self.params = {}
         self.input_params = {}
@@ -35,7 +36,7 @@ class DataGenerator:
         menu.add_cascade(label="设置", menu=settings_menu)
         
         about_menu = tk.Menu(menu, tearoff=0)
-        about_menu.add_command(label="关于 OI 数据生成器", command=self.show_about)
+        about_menu.add_command(label="关于 YaDG 数据生成器", command=self.show_about)
         
         menu.add_cascade(label="关于", menu=about_menu)
         
@@ -122,9 +123,9 @@ class DataGenerator:
         
     def show_about(self):
         info_text = (
-            "OI 数据生成器 (OI Data Generator)\n"
-            "版本 Version: v1.1.0 pre3\n"
-            "作者 Author: jensonljs(https://www.luogu.com.cn/user/1258942)\n"
+            "YaDG 数据生成器（Yet another Data Generator）\n"
+            "版本 Version: v1.1.1\n"
+            "作者 Author: jensonljs(https://www.luogu.com.cn/user/1258942 or https://github.com/jensonljs)\n"
             "© 2026 jensonljs\n"
             "本作品采用 MIT License 授权。\n"
         )
@@ -247,33 +248,28 @@ class DataGenerator:
                 self.insert_text("参数错误：最小值大于最大值", self.input_data_view)
                 return
             data += str(length) + "\n"
-            if can_repeat:
-                for i in range(length):
-                    data += str(randint(minimum, maximum)) + " "
-            else:
-                if length > maximum - minimum + 1:
-                    self.insert_text("参数错误：数值范围大小小于长度，无法生成值不重复序列", self.input_data_view)
-                    return
-                data += ' '.join(map(str, sample(range(minimum, maximum + 1), length)))
+            if (not can_repeat) and length > maximum - minimum + 1:
+                self.insert_text("参数错误：数值范围大小小于长度，无法生成值不重复序列", self.input_data_view)
+                return
+            data += ' '.join(map(str, sum(Vector.random(length, [(minimum, maximum)], can_repeat), [])))
                 
         elif param_type == "字符（串）":
             length = self.get_param_int("长度:", True)
             include_char = self.params["包含字符:"].get()
             if length is None:
                 return
-            for i in range(length):
-                ch = ""
-                if include_char == "仅小写字母":
-                    ch = choice(string.ascii_lowercase)
-                elif include_char == "仅大写字母":
-                    ch = choice(string.ascii_uppercase)
-                elif include_char == "字母":
-                    ch = choice(string.ascii_letters)
-                elif include_char == "字母和数字":
-                    ch = choice(string.ascii_letters + string.digits)
-                elif include_char == "可见字符":
-                    ch = choice(string.ascii_letters + string.digits + string.punctuation)
-                data += ch
+            charset = ""
+            if include_char == "仅小写字母":
+                charset = string.ascii_lowercase
+            elif include_char == "仅大写字母":
+                charset = string.ascii_uppercase
+            elif include_char == "字母":
+                charset = string.ascii_letters
+            elif include_char == "字母和数字":
+                charset = string.ascii_letters + string.digits
+            elif include_char == "可见字符":
+                charset = string.ascii_letters + string.digits + string.punctuation
+            data += String.random(length, charset=charset)
         else:
             self.insert_text("请选择类型！", self.input_data_view)
             return
