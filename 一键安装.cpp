@@ -1,6 +1,6 @@
 #include <iostream>
 int main() {
-	std::cout << "OI 数据生成器 一键安装 Copyright (c) 2026 jensonljs.\n";
+	std::cout << "YaDG 数据生成器（Yet another Data Generator）一键安装 Copyright (c) 2026 jensonljs.\n";
 	std::cout << "检查 Python 环境……\n";
 	if (std::system("py -V")) {
 		std::cout << "未检测到 Python 环境。请到官网 https://www.python.org/downloads/ 自行安装，安装完成后重新运行此程序。\n";
@@ -32,5 +32,6 @@ int main() {
 	} else {
 		std::cout << "启动成功。\n";
 	}
+	std::system("pause");
 	return 0;
 }

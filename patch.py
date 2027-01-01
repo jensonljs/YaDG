@@ -1,5 +1,5 @@
 import os, sys, sysconfig
-print("OI 数据生成器 patch.py Copyright (c) 2026 jensonljs.")
+print("YaDG 数据生成器（Yet another Data Generator）patch.py Copyright (c) 2026 jensonljs.")
 if sys.version_info < (3, 15):
     print("Python 版本为 3.15 以下，无需修改 xeger.py。")
     exit()
